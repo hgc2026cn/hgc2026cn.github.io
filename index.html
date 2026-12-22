@@ -1,15 +1,53 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>正在跳转到选股台…</title>
-<meta http-equiv="refresh" content="0; url=http://us-dal03.altare.global:26456/">
-<script>
-  window.location.replace("http://us-dal03.altare.global:26456/");
-</script>
-</head>
-<body>
-<p>正在跳转到选股台，如果没有自动跳转，请<a href="http://us-dal03.altare.global:26456/">点击这里</a>。</p>
-</body>
-</html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>hgc 股票站</title>
+<style>
+body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#0d1117;color:#e6edf3}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:26px;margin:10px 0 4px}.sub{color:#8b949e;font-size:13px;margin-bottom:18px}
+.card{background:#161b22;border:1px solid #30363d;border-radius:14px;padding:16px;margin:14px 0}
+.btn{display:block;text-align:center;background:#238636;color:#fff;text-decoration:none;font-size:18px;font-weight:700;padding:16px;border-radius:12px}
+h2{font-size:16px;margin:0 0 10px}
+.row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #21262d;font-size:14px}
+.row:last-child{border:0}.up{color:#f85149}.down{color:#3fb950}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid a{background:#21262d;border:1px solid #30363d;border-radius:10px;padding:13px;text-align:center;color:#e6edf3;text-decoration:none;font-size:15px}
+.foot{color:#8b949e;font-size:12px;text-align:center;margin-top:24px;line-height:1.7}
+#clock{color:#58a6ff}
+</style></head><body><div class="wrap">
+<h1>📈 hgc 股票站</h1>
+<div class="sub"><span id="clock"></span> · 打板竞价选股 · 实时信号</div>
+<a class="btn" href="http://us-dal03.altare.global:26456/">进入选股台 →</a>
+<div class="card"><h2>今日信号概览</h2><div id="ov">加载中…</div></div>
+<div class="card"><h2>雷达精选（实时）</h2><div id="radar">加载中…</div></div>
+<div class="card"><h2>股票资讯</h2><div class="grid">
+<a href="https://www.cls.cn/" target="_blank">财联社电报</a>
+<a href="https://quote.eastmoney.com/" target="_blank">东方财富</a>
+<a href="https://xueqiu.com/" target="_blank">雪球</a>
+<a href="https://www.cninfo.com.cn/" target="_blank">巨潮公告</a>
+<a href="https://finance.sina.com.cn/stock/" target="_blank">新浪财经</a>
+<a href="https://www.jiemian.com/" target="_blank">界面新闻</a>
+</div></div>
+<div class="foot">数据为模型信号，仅供参考，不构成投资建议<br>hgc2026.dpdns.org</div>
+</div><script>
+const API='http://us-dal03.altare.global:26456';
+function tick(){const d=new Date();document.getElementById('clock').textContent=d.toLocaleString('zh-CN',{hour12:false})}tick();setInterval(tick,1000);
+async function load(){
+ try{
+  const r=await fetch(API+'/api/state');const j=await r.json();
+  const o=(j.state.meta||{}).overview||{};
+  document.getElementById('ov').innerHTML=
+   '<div class="row"><span>首板强信号</span><b>'+(o.prime??'-')+'</b></div>'+
+   '<div class="row"><span>一进二</span><b>'+(o.yier??'-')+'</b></div>'+
+   '<div class="row"><span>深V</span><b>'+(o.dip_alert??'-')+'</b></div>'+
+   '<div class="row"><span>更新时间</span><span>'+(j.server_time||'')+'</span></div>';
+  const rr=await fetch(API+'/api/radar');const rj=await rr.json();
+  const rows=(rj.radar||[]).slice(0,8);
+  document.getElementById('radar').innerHTML=rows.length?rows.map(x=>
+   '<div class="row"><span>'+x.name+' <small style="color:#8b949e">'+x.code+'</small></span><span class="'+(x.pct>=0?'up':'down')+'">'+(x.pct>=0?'+':'')+x.pct+'%</span></div>').join('')
+   :'暂无信号，开盘后更新';
+ }catch(e){document.getElementById('ov').textContent='数据加载失败，点上方进入选股台';document.getElementById('radar').textContent='—'}
+}
+load();setInterval(load,30000);
+</script></body></html>
