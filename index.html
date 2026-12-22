@@ -1,53 +1,74 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>hgc 股票站</title>
+<title>hgc 股票站 · 打板竞价实时信号</title>
 <style>
-body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#0d1117;color:#e6edf3}
-.wrap{max-width:760px;margin:0 auto;padding:20px 16px 40px}
-h1{font-size:26px;margin:10px 0 4px}.sub{color:#8b949e;font-size:13px;margin-bottom:18px}
-.card{background:#161b22;border:1px solid #30363d;border-radius:14px;padding:16px;margin:14px 0}
-.btn{display:block;text-align:center;background:#238636;color:#fff;text-decoration:none;font-size:18px;font-weight:700;padding:16px;border-radius:12px}
-h2{font-size:16px;margin:0 0 10px}
-.row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #21262d;font-size:14px}
-.row:last-child{border:0}.up{color:#f85149}.down{color:#3fb950}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.grid a{background:#21262d;border:1px solid #30363d;border-radius:10px;padding:13px;text-align:center;color:#e6edf3;text-decoration:none;font-size:15px}
-.foot{color:#8b949e;font-size:12px;text-align:center;margin-top:24px;line-height:1.7}
-#clock{color:#58a6ff}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#e8edf5;background:radial-gradient(900px 500px at 80% -10%,#1d3a6e 0,transparent 60%),radial-gradient(700px 450px at -10% 10%,#3a1030 0,transparent 55%),#070b14;min-height:100vh}
+.wrap{max-width:820px;margin:0 auto;padding:26px 18px 48px}
+.hero{text-align:center;padding:34px 10px 8px}
+.logo{font-size:52px;line-height:1}
+h1{font-size:34px;margin:12px 0 6px;letter-spacing:1px;background:linear-gradient(90deg,#ffd166,#ff6b6b,#4cc9f0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.slogan{color:#9fb0c9;font-size:14px}
+.clock{margin-top:12px;display:inline-block;padding:6px 14px;border:1px solid #2a3a5c;border-radius:999px;color:#7dd3fc;font-size:13px;background:rgba(20,30,55,.6)}
+.cta{display:block;margin:26px auto 6px;max-width:420px;text-align:center;background:linear-gradient(135deg,#ff512f,#dd2476);color:#fff;text-decoration:none;font-size:20px;font-weight:800;padding:18px;border-radius:16px;box-shadow:0 10px 30px rgba(221,36,118,.35)}
+.cta:active{transform:scale(.98)}
+.note{text-align:center;color:#7c8db0;font-size:12px;margin-top:8px}
+.card{background:rgba(16,24,44,.75);border:1px solid #233356;border-radius:18px;padding:18px;margin:18px 0;backdrop-filter:blur(6px)}
+.card h2{font-size:16px;margin:0 0 14px;display:flex;align-items:center;gap:8px}
+.card h2::before{content:"";width:4px;height:16px;border-radius:2px;background:linear-gradient(#ffd166,#ff6b6b)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat{background:linear-gradient(160deg,#16233f,#101a30);border:1px solid #263a63;border-radius:14px;padding:16px 8px;text-align:center}
+.stat .num{font-size:30px;font-weight:800}
+.stat .lab{color:#8fa3c4;font-size:12px;margin-top:4px}
+.n1{color:#ffd166}.n2{color:#ff6b6b}.n3{color:#4cc9f0}
+.row{display:flex;justify-content:space-between;align-items:center;padding:10px 4px;border-bottom:1px dashed #22345a;font-size:15px}
+.row:last-child{border:0}
+.code{color:#7c8db0;font-size:12px;margin-left:6px}
+.up{color:#ff5252;font-weight:700}.down{color:#2ecc71;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grid a{background:#121e38;border:1px solid #263a63;border-radius:14px;padding:16px 6px;text-align:center;color:#e8edf5;text-decoration:none;font-size:15px}
+.grid a span{display:block;font-size:22px;margin-bottom:6px}
+.foot{color:#62759c;font-size:12px;text-align:center;margin-top:30px;line-height:1.8}
+@media(max-width:560px){.grid{grid-template-columns:repeat(2,1fr)}h1{font-size:28px}}
 </style></head><body><div class="wrap">
-<h1>📈 hgc 股票站</h1>
-<div class="sub"><span id="clock"></span> · 打板竞价选股 · 实时信号</div>
-<a class="btn" href="http://us-dal03.altare.global:26456/">进入选股台 →</a>
-<div class="card"><h2>今日信号概览</h2><div id="ov">加载中…</div></div>
-<div class="card"><h2>雷达精选（实时）</h2><div id="radar">加载中…</div></div>
+<div class="hero">
+<div class="logo">📈</div>
+<h1>hgc 股票站</h1>
+<div class="slogan">打板 · 竞价 · 主升浪 —— 实时信号，盘中更新</div>
+<div class="clock" id="clock">--</div>
+<a class="cta" href="http://us-dal03.altare.global:26456/">进入选股台 →</a>
+<div class="note">竞价 9:15 开始 · 9:26 出筛选 · 盘中每 25 秒盯盘</div>
+</div>
+<div class="card"><h2>今日信号概览</h2>
+<div class="stats">
+<div class="stat"><div class="num n1" id="s1">-</div><div class="lab">首板强信号</div></div>
+<div class="stat"><div class="num n2" id="s2">-</div><div class="lab">一进二</div></div>
+<div class="stat"><div class="num n3" id="s3">-</div><div class="lab">深V 机会</div></div>
+</div><div class="note" id="upd" style="margin-top:12px"></div></div>
+<div class="card"><h2>雷达精选 · 实时</h2><div id="radar">加载中…</div></div>
 <div class="card"><h2>股票资讯</h2><div class="grid">
-<a href="https://www.cls.cn/" target="_blank">财联社电报</a>
-<a href="https://quote.eastmoney.com/" target="_blank">东方财富</a>
-<a href="https://xueqiu.com/" target="_blank">雪球</a>
-<a href="https://www.cninfo.com.cn/" target="_blank">巨潮公告</a>
-<a href="https://finance.sina.com.cn/stock/" target="_blank">新浪财经</a>
-<a href="https://www.jiemian.com/" target="_blank">界面新闻</a>
+<a href="https://www.cls.cn/" target="_blank"><span>⚡</span>财联社电报</a>
+<a href="https://quote.eastmoney.com/" target="_blank"><span>💹</span>东方财富</a>
+<a href="https://xueqiu.com/" target="_blank"><span>❄️</span>雪球</a>
+<a href="https://www.cninfo.com.cn/" target="_blank"><span>📄</span>巨潮公告</a>
+<a href="https://finance.sina.com.cn/stock/" target="_blank"><span>📰</span>新浪财经</a>
+<a href="https://www.jiemian.com/" target="_blank"><span>🔥</span>界面新闻</a>
 </div></div>
 <div class="foot">数据为模型信号，仅供参考，不构成投资建议<br>hgc2026.dpdns.org</div>
 </div><script>
 const API='http://us-dal03.altare.global:26456';
-function tick(){const d=new Date();document.getElementById('clock').textContent=d.toLocaleString('zh-CN',{hour12:false})}tick();setInterval(tick,1000);
+function tick(){document.getElementById('clock').textContent='🕐 '+new Date().toLocaleString('zh-CN',{hour12:false})}tick();setInterval(tick,1000);
 async function load(){
  try{
-  const r=await fetch(API+'/api/state');const j=await r.json();
+  const j=await(await fetch(API+'/api/state')).json();
   const o=(j.state.meta||{}).overview||{};
-  document.getElementById('ov').innerHTML=
-   '<div class="row"><span>首板强信号</span><b>'+(o.prime??'-')+'</b></div>'+
-   '<div class="row"><span>一进二</span><b>'+(o.yier??'-')+'</b></div>'+
-   '<div class="row"><span>深V</span><b>'+(o.dip_alert??'-')+'</b></div>'+
-   '<div class="row"><span>更新时间</span><span>'+(j.server_time||'')+'</span></div>';
-  const rr=await fetch(API+'/api/radar');const rj=await rr.json();
+  s1.textContent=o.prime??'-';s2.textContent=o.yier??'-';s3.textContent=o.dip_alert??'-';
+  upd.textContent='更新于 '+(j.server_time||'');
+  const rj=await(await fetch(API+'/api/radar')).json();
   const rows=(rj.radar||[]).slice(0,8);
-  document.getElementById('radar').innerHTML=rows.length?rows.map(x=>
-   '<div class="row"><span>'+x.name+' <small style="color:#8b949e">'+x.code+'</small></span><span class="'+(x.pct>=0?'up':'down')+'">'+(x.pct>=0?'+':'')+x.pct+'%</span></div>').join('')
-   :'暂无信号，开盘后更新';
- }catch(e){document.getElementById('ov').textContent='数据加载失败，点上方进入选股台';document.getElementById('radar').textContent='—'}
+  radar.innerHTML=rows.length?rows.map(x=>'<div class="row"><span>'+x.name+'<span class="code">'+x.code+'</span></span><span class="'+(x.pct>=0?'up':'down')+'">'+(x.pct>=0?'+':'')+x.pct+'%</span></div>').join(''):'暂无信号，开盘后更新';
+ }catch(e){upd.textContent='实时数据在选股台内查看';radar.innerHTML='<div class="row"><span>点上方按钮进入选股台看实时雷达</span></div>'}
 }
 load();setInterval(load,30000);
 </script></body></html>
