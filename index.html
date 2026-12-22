@@ -57,16 +57,14 @@ h1{font-size:34px;margin:12px 0 6px;letter-spacing:1px;background:linear-gradien
 </div></div>
 <div class="foot">数据为模型信号，仅供参考，不构成投资建议<br>hgc2026.dpdns.org</div>
 </div><script>
-const API='http://us-dal03.altare.global:26456';
-function tick(){document.getElementById('clock').textContent='🕐 '+new Date().toLocaleString('zh-CN',{hour12:false})}tick();setInterval(tick,1000);
+function tick(){document.getElementById('clock').textContent='🕐 北京时间 '+new Date().toLocaleString('zh-CN',{hour12:false,timeZone:'Asia/Shanghai'})}tick();setInterval(tick,1000);
 async function load(){
  try{
-  const j=await(await fetch(API+'/api/state')).json();
-  const o=(j.state.meta||{}).overview||{};
+  const j=await(await fetch('data.json?t='+Date.now())).json();
+  const o=j.overview||{};
   s1.textContent=o.prime??'-';s2.textContent=o.yier??'-';s3.textContent=o.dip_alert??'-';
-  upd.textContent='更新于 '+(j.server_time||'');
-  const rj=await(await fetch(API+'/api/radar')).json();
-  const rows=(rj.radar||[]).slice(0,8);
+  upd.textContent='数据更新于 '+(j.server_time||j.fetched_at||'')+'（约每5分钟同步，实时数据进选股台看）';
+  const rows=(j.radar||[]).slice(0,8);
   radar.innerHTML=rows.length?rows.map(x=>'<div class="row"><span>'+x.name+'<span class="code">'+x.code+'</span></span><span class="'+(x.pct>=0?'up':'down')+'">'+(x.pct>=0?'+':'')+x.pct+'%</span></div>').join(''):'暂无信号，开盘后更新';
  }catch(e){upd.textContent='实时数据在选股台内查看';radar.innerHTML='<div class="row"><span>点上方按钮进入选股台看实时雷达</span></div>'}
 }
